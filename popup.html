@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>YouTube Music Jam</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="24" height="24" />
+    <h1>YouTube Music Jam</h1>
+    <span id="conn" class="pill"></span>
+  </header>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <!-- Not in a Jam -->
+  <section id="lobby" hidden>
+    <label>Your name
+      <input id="name" maxlength="40" placeholder="What friends will see" />
+    </label>
+
+    <button id="create" class="primary">Start a Jam</button>
+
+    <div class="or"><span>or join one</span></div>
+
+    <div class="row">
+      <input id="code" maxlength="8" placeholder="Jam code, e.g. K7P2QX" autocomplete="off" />
+      <button id="join">Join</button>
+    </div>
+
+    <details>
+      <summary>Server settings</summary>
+      <label>Jam server address
+        <input id="server" placeholder="ws://localhost:8080" />
+      </label>
+      <p class="hint">Everyone in a Jam must use the same server. Use <code>ws://localhost:8080</code> for testing on one computer, or your deployed <code>wss://…</code> address to listen with friends.</p>
+      <button id="saveServer">Save</button>
+    </details>
+  </section>
+
+  <!-- In a Jam -->
+  <section id="jam" hidden>
+    <div class="jamhead">
+      <div>
+        <div class="label">Jam code</div>
+        <div id="jamCode" class="code"></div>
+      </div>
+      <div class="col">
+        <button id="copyLink">Copy invite link</button>
+        <button id="copyCode" class="ghost">Copy code</button>
+      </div>
+    </div>
+
+    <div id="noTab" class="msg warn" hidden>
+      Open YouTube Music in a tab to play along. <button id="openPlayer" class="link">Open it</button>
+    </div>
+
+    <div class="now">
+      <img id="nowThumb" alt="" />
+      <div class="nowtext">
+        <div class="label">Now playing</div>
+        <div id="nowTitle" class="title">Nothing yet</div>
+        <div id="nowArtist" class="artist"></div>
+      </div>
+    </div>
+
+    <div id="controls" class="controls">
+      <button data-action="previous" title="Previous">⏮</button>
+      <button data-action="play" title="Play">▶</button>
+      <button data-action="pause" title="Pause">⏸</button>
+      <button data-action="next" title="Next">⏭</button>
+    </div>
+    <p id="followHint" class="hint" hidden>The host is in control. Your player follows theirs.</p>
+
+    <h2>Up next in the Jam <span id="queueCount" class="count"></span></h2>
+    <ul id="queue" class="list"></ul>
+    <div class="row">
+      <button id="addCurrent">Add the song I'm on</button>
+    </div>
+    <div class="row">
+      <input id="link" placeholder="Paste a YouTube Music song link" />
+      <button id="addLink">Add</button>
+    </div>
+    <p class="hint">Tip: right-click any song link on YouTube Music and choose “Add to Jam queue”.</p>
+
+    <h2>People <span id="peopleCount" class="count"></span></h2>
+    <ul id="people" class="list"></ul>
+
+    <label id="guestControlRow" class="toggle" hidden>
+      <input type="checkbox" id="guestControl" />
+      Let guests control playback (play, pause, skip)
+    </label>
+
+    <button id="leave" class="danger"></button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

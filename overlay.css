@@ -1,0 +1,32 @@
+#ytjam-overlay {
+  position: fixed;
+  left: 16px;
+  bottom: 88px; /* sits just above the YouTube Music player bar */
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.92);
+  color: #fff;
+  font: 500 13px/1.2 Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+}
+#ytjam-overlay .ytjam-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1ed760;
+}
+#ytjam-overlay.ytjam-offline .ytjam-dot { background: #f5a623; }
+#ytjam-overlay .ytjam-sync {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #ff0033;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
